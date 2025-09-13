@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp"
+    android:background="@drawable/bg_dialog"
+    android:layout_margin="20dp">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/txtTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ENTER PRIVATE ROOM CODE"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:textColor="#FFD700"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Input box -->
+    <EditText
+        android:id="@+id/edtRoomCode"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@drawable/bg_room_code"
+        android:hint="Enter private code here..."
+        android:gravity="center"
+        android:textSize="16sp"
+        android:textColor="#000"
+        android:textColorHint="#888"
+        android:inputType="number"
+        android:padding="8dp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Join button -->
+    <Button
+        android:id="@+id/btnJoinRoom"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Join Room"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:textColor="#fff"
+        android:background="@drawable/bg_join_button"
+        android:layout_marginBottom="8dp" />
+
+
+</LinearLayout>

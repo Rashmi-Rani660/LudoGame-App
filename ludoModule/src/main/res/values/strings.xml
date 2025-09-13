@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Ludo</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello PlayZelo</string>
+
+    <string-array name="players_mode">
+        <item>2 Players</item>
+        <item>4 Players</item>
+    </string-array>
+
+    <string-array name="friends_options">
+        <item>Play with Friends</item>
+        <item>Create</item>
+        <item>Join</item>
+    </string-array>
+
+</resources>

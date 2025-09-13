@@ -1,0 +1,812 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:background="#EFEFEF">
+
+    <!-- Board container keeps a perfect square -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/board"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- 3x3 grid skeleton -->
+        <GridLayout
+            android:id="@+id/grid3x3"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:columnCount="3"
+            android:rowCount="3"
+            android:useDefaultMargins="false">
+
+            <!-- TOP-LEFT: GREEN HOME -->
+            <FrameLayout
+                android:id="@+id/home_green"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_row="0"
+                android:layout_rowWeight="1"
+                android:layout_column="0"
+                android:layout_columnWeight="1"
+                android:background="@drawable/bg_home_green">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:columnCount="2"
+                    android:padding="12dp"
+                    android:rowCount="2">
+
+                    <FrameLayout
+                        android:id="@+id/green_token_1_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/green_circle_border">
+
+                        <ImageView
+                            android:id="@+id/green_token_1"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/green_token" />
+
+                    </FrameLayout>
+
+
+                    <FrameLayout
+                        android:id="@+id/green_token_2_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/green_circle_border">
+
+                        <ImageView
+                            android:id="@+id/green_token_2"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/green_token" />
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/green_token_3_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/green_circle_border">
+
+                        <ImageView
+                            android:id="@+id/green_token_3"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/green_token" />
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/green_token_4_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/green_circle_border">
+
+                        <ImageView
+                            android:id="@+id/green_token_4"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/green_token" />
+
+                    </FrameLayout>
+                </GridLayout>
+            </FrameLayout>
+
+            <!-- TOP-MIDDLE: VERTICAL PATH (GREEN->RED) -->
+            <GridLayout
+                android:id="@+id/path_top"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_row="0"
+                android:layout_rowWeight="1"
+                android:layout_column="1"
+                android:layout_columnWeight="1"
+                android:layout_margin="0dp"
+                android:background="@drawable/bg_board"
+                android:columnCount="3"
+                android:rowCount="6">
+
+                <!-- Row 1 -->
+                <View
+                    android:id="@+id/path_top_1"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_top_2"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_top_3"
+                    style="@style/PathCell" />
+
+                <!-- Row 2 -->
+                <View
+                    android:id="@+id/path_top_4"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_top_5"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_red" />
+
+                <View
+                    android:id="@+id/path_top_6"
+                    style="@style/PathCell"
+                    android:background="@drawable/safe_cell_red" />
+
+                <!-- Row 3 -->
+                <View
+                    android:id="@+id/path_top_7"
+                    style="@style/PathCell"
+                    android:foreground="@drawable/ic_star_green_filled"
+                    android:foregroundGravity="center" />
+
+                <View
+                    android:id="@+id/path_top_8"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_red" />
+
+                <View
+                    android:id="@+id/path_top_9"
+                    style="@style/PathCell" />
+
+                <!-- Row 4 -->
+                <View
+                    android:id="@+id/path_top_10"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_top_11"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_red" />
+
+                <View
+                    android:id="@+id/path_top_12"
+                    style="@style/PathCell" />
+
+                <!-- Row 5 -->
+                <View
+                    android:id="@+id/path_top_13"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_top_14"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_red" />
+
+                <View
+                    android:id="@+id/path_top_15"
+                    style="@style/PathCell" />
+
+                <!-- Row 6 - Home stretch for RED -->
+                <View
+                    android:id="@+id/path_top_16"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_top_17"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_red" />
+
+                <View
+                    android:id="@+id/path_top_18"
+                    style="@style/PathCell" />
+            </GridLayout>
+
+            <!-- TOP-RIGHT: RED HOME -->
+            <FrameLayout
+                android:id="@+id/home_red"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_row="0"
+                android:layout_rowWeight="1"
+                android:layout_column="2"
+                android:layout_columnWeight="1"
+                android:background="@drawable/bg_home_red">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:columnCount="2"
+                    android:padding="12dp"
+                    android:rowCount="2">
+
+                    <FrameLayout
+                        android:id="@+id/red_token_1_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/red_circle_border">
+
+                        <ImageView
+                            android:id="@+id/red_token_1"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/red_token" />
+
+                    </FrameLayout>
+
+
+                    <FrameLayout
+                        android:id="@+id/red_token_2_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/red_circle_border">
+
+                        <ImageView
+                            android:id="@+id/red_token_2"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/red_token" />
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/red_token_3_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/red_circle_border">
+
+                        <ImageView
+                            android:id="@+id/red_token_3"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/red_token" />
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/red_token_4_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/red_circle_border">
+
+                        <ImageView
+                            android:id="@+id/red_token_4"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/red_token" />
+
+                    </FrameLayout>
+                </GridLayout>
+            </FrameLayout>
+
+            <!-- MIDDLE-LEFT: HORIZONTAL PATH (GREEN->YELLOW) -->
+            <GridLayout
+                android:id="@+id/path_left"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_row="1"
+                android:layout_rowWeight="1"
+                android:layout_column="0"
+                android:layout_columnWeight="1"
+                android:layout_margin="0dp"
+                android:background="@drawable/bg_board"
+                android:columnCount="6"
+                android:rowCount="3">
+
+                <!-- Row 1 -->
+                <View
+                    android:id="@+id/path_left_1"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_left_2"
+                    style="@style/PathCell"
+                    android:background="@drawable/safe_cell_green" />
+
+                <View
+                    android:id="@+id/path_left_3"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_left_4"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_left_5"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_left_6"
+                    style="@style/PathCell" />
+
+                <!-- Row 2 -->
+                <View
+                    android:id="@+id/path_left_7"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_left_8"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_green" />
+
+                <View
+                    android:id="@+id/path_left_9"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_green" />
+
+                <View
+                    android:id="@+id/path_left_10"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_green" />
+
+                <View
+                    android:id="@+id/path_left_11"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_green" />
+
+                <View
+                    android:id="@+id/path_left_12"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_green" /> <!-- home stretch -->
+
+                <!-- Row 3 -->
+                <View
+                    android:id="@+id/path_left_13"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_left_14"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_left_15"
+                    style="@style/PathCell"
+                    android:foreground="@drawable/ic_star_filled_yellow"
+                    android:foregroundGravity="center" />
+
+                <View
+                    android:id="@+id/path_left_16"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_left_17"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_left_18"
+                    style="@style/PathCell" />
+            </GridLayout>
+
+            <!-- CENTER: STAR + GOAL -->
+            ```<FrameLayout
+            android:id="@+id/center"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_row="1"
+            android:layout_rowWeight="1"
+            android:layout_column="1"
+            android:layout_columnWeight="1"
+            android:background="@drawable/bg_center">
+
+            <!-- Colored center triangles -->
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:src="@drawable/home_center_colored" />
+
+            <!-- Home icon -->
+            <ImageView
+                android:id="@+id/home"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:background="@drawable/baseline_home_24" />
+        </FrameLayout>
+            ```
+            <!-- MIDDLE-RIGHT: HORIZONTAL PATH (BLUE->RED) -->
+            <GridLayout
+                android:id="@+id/path_right"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_row="1"
+                android:layout_rowWeight="1"
+                android:layout_column="2"
+                android:layout_columnWeight="1"
+                android:layout_margin="0dp"
+                android:background="@drawable/bg_board"
+                android:columnCount="6"
+                android:rowCount="3">
+
+                <!-- Row 1 -->
+                <View
+                    android:id="@+id/path_right_1"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_right_2"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_right_3"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_right_4"
+                    style="@style/PathCell"
+                    android:foreground="@drawable/ic_star_filled_red"
+                    android:foregroundGravity="center" />
+
+                <View
+                    android:id="@+id/path_right_5"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_right_6"
+                    style="@style/PathCell" />
+
+                <!-- Row 2 (middle stripe - blue lane) -->
+                <View
+                    android:id="@+id/path_right_7"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_blue" />
+
+                <View
+                    android:id="@+id/path_right_8"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_blue" />
+
+                <View
+                    android:id="@+id/path_right_9"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_blue" />
+
+                <View
+                    android:id="@+id/path_right_10"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_blue" />
+
+                <View
+                    android:id="@+id/path_right_11"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_blue" />
+
+                <View
+                    android:id="@+id/path_right_12"
+                    style="@style/PathCell" />
+
+                <!-- Row 3 -->
+                <View
+                    android:id="@+id/path_right_13"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_right_14"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_right_15"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_right_16"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_right_17"
+                    style="@style/PathCell"
+                    android:background="@drawable/safe_cell_blue" />
+
+                <View
+                    android:id="@+id/path_right_18"
+                    style="@style/PathCell" />
+            </GridLayout>
+
+            <!-- BOTTOM-LEFT: YELLOW HOME -->
+            <FrameLayout
+                android:id="@+id/home_yellow"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_row="2"
+                android:layout_rowWeight="1"
+                android:layout_column="0"
+                android:layout_columnWeight="1"
+                android:background="@drawable/bg_home_yellow">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:columnCount="2"
+                    android:padding="12dp"
+                    android:rowCount="2">
+
+                    <FrameLayout
+                        android:id="@+id/yellow_token_1_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/yellow_circle_border">
+
+                        <ImageView
+                            android:id="@+id/yellow_token_1"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/yellow_token" />
+
+                    </FrameLayout>
+
+
+                    <FrameLayout
+                        android:id="@+id/yellow_token_2_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/yellow_circle_border">
+
+                        <ImageView
+                            android:id="@+id/yellow_token_2"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/yellow_token" />
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/yellow_token_3_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/yellow_circle_border">
+
+                        <ImageView
+                            android:id="@+id/yellow_token_3"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/yellow_token" />
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/yellow_token_4_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/yellow_circle_border">
+
+                        <ImageView
+                            android:id="@+id/yellow_token_4"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/yellow_token" />
+
+                    </FrameLayout>
+                </GridLayout>
+            </FrameLayout>
+
+            <!-- BOTTOM-MIDDLE: VERTICAL PATH (YELLOW->BLUE) -->
+            <GridLayout
+                android:id="@+id/path_bottom"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_row="2"
+                android:layout_rowWeight="1"
+                android:layout_column="1"
+                android:layout_columnWeight="1"
+                android:layout_margin="0dp"
+                android:background="@drawable/bg_board"
+                android:columnCount="3"
+                android:rowCount="6">
+
+                <!-- Row 1 -->
+                <View
+                    android:id="@+id/path_bottom_1"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_bottom_2"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_yellow" />
+
+                <View
+                    android:id="@+id/path_bottom_3"
+                    style="@style/PathCell" />
+
+                <!-- Row 2 -->
+                <View
+                    android:id="@+id/path_bottom_4"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_bottom_5"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_yellow" />
+
+                <View
+                    android:id="@+id/path_bottom_6"
+                    style="@style/PathCell" />
+
+                <!-- Row 3 -->
+                <View
+                    android:id="@+id/path_bottom_7"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_bottom_8"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_yellow" />
+
+                <View
+                    android:id="@+id/path_bottom_9"
+                    style="@style/PathCell" />
+
+                <!-- Row 4 -->
+                <View
+                    android:id="@+id/path_bottom_10"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_bottom_11"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_yellow" />
+
+                <View
+                    android:id="@+id/path_bottom_12"
+                    style="@style/PathCell"
+                    android:foreground="@drawable/ic_star_filled_blue"
+                    android:foregroundGravity="center" />
+
+                <!-- Row 5 -->
+                <View
+                    android:id="@+id/path_bottom_13"
+                    style="@style/PathCell"
+                    android:background="@drawable/safe_cell_yellow" />
+
+                <View
+                    android:id="@+id/path_bottom_14"
+                    style="@style/PathCell"
+                    android:background="@drawable/bg_cell_yellow" />
+
+                <View
+                    android:id="@+id/path_bottom_15"
+                    style="@style/PathCell" />
+
+                <!-- Row 6 -->
+                <View
+                    android:id="@+id/path_bottom_16"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_bottom_17"
+                    style="@style/PathCell" />
+
+                <View
+                    android:id="@+id/path_bottom_18"
+                    style="@style/PathCell" />
+            </GridLayout>
+
+            <!-- BOTTOM-RIGHT: BLUE HOME -->
+            <FrameLayout
+                android:id="@+id/home_blue"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_row="2"
+                android:layout_rowWeight="1"
+                android:layout_column="2"
+                android:layout_columnWeight="1"
+                android:background="@drawable/bg_home_blue">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:columnCount="2"
+                    android:padding="12dp"
+                    android:rowCount="2">
+
+                    <FrameLayout
+                        android:id="@+id/blue_token_1_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/blue_circle_border">
+
+                        <ImageView
+                            android:id="@+id/blue_token_1"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/blue_token" />
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/blue_token_2_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/blue_circle_border">
+
+                        <ImageView
+                            android:id="@+id/blue_token_2"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/blue_token" />
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/blue_token_3_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/blue_circle_border">
+
+                        <ImageView
+                            android:id="@+id/blue_token_3"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/blue_token" />
+
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/blue_token_4_container"
+                        style="@style/TokenYard"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/blue_circle_border">
+
+                        <ImageView
+                            android:id="@+id/blue_token_4"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/blue_token" />
+
+                    </FrameLayout>
+
+                </GridLayout>
+            </FrameLayout>
+
+        </GridLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

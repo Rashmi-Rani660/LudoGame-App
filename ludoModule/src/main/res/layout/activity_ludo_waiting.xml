@@ -1,0 +1,107 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A2C66"
+    android:padding="16dp">
+
+    <!-- Playzelo Logo at Top -->
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="140dp"
+        android:layout_height="60dp"
+        android:src="@drawable/play_zelo_logo"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp" />
+
+    <!-- Main Container (Host + VS + Players) -->
+    <LinearLayout
+        android:id="@+id/mainContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_below="@id/imgLogo"
+        android:layout_marginTop="40dp">
+
+        <!-- Host Profile -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/imgHost"
+                android:layout_width="90dp"
+                android:layout_height="90dp"
+                android:src="@drawable/ic_avtar"
+                android:background="@drawable/bg_circle"
+                android:scaleType="centerCrop" />
+
+            <TextView
+                android:id="@+id/txtHostName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bitmax Apps"
+                android:textSize="14sp"
+                android:textColor="@android:color/white"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- VS Text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VS"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFD600"
+            android:layout_marginVertical="20dp" />
+
+        <!-- Opponent Profiles -->
+        <LinearLayout
+            android:id="@+id/playersContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <!-- Default empty slots -->
+            <ImageView
+                android:id="@+id/imgPlayer1"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:src="@drawable/ic_avtar"
+                android:background="@drawable/bg_circle"
+                android:layout_margin="8dp" />
+
+            <ImageView
+                android:id="@+id/imgPlayer2"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:src="@drawable/ic_avtar"
+                android:background="@drawable/bg_circle"
+                android:layout_margin="8dp" />
+
+            <ImageView
+                android:id="@+id/imgPlayer3"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:src="@drawable/ic_avtar"
+                android:background="@drawable/bg_circle"
+                android:layout_margin="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Back Button -->
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:src="@drawable/ic_back"
+        android:background="@drawable/bg_circle"
+        android:backgroundTint="#FF5722"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="40dp" />
+</RelativeLayout>
